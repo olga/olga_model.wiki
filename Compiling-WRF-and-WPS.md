@@ -17,7 +17,7 @@ WRF depends on NetCDF for writing its output, and the configure script will ask 
 Type `./configure` to start the configuration, press enter at `would you like me to try to fix? [y]`, and type the previously found include (in our case; `/usr/include`) and lib (in our case; `/usr/lib/x86_64-linux-gnu`) paths. Next,  
 we get a large list of options for different compilers (PGI/INTEL/...) and different options (`serial/smpar/dmpar/dm+sm`). If you want to run WRF on a single processor only, use `serial`, else go for `dmpar` to be able to run WRF in parallel on multiple cores (faster!). Most likely you will be using the `GNU (gfortran/gcc)` option, enter the corresponding number for `serial` or `dmpar`, and for the final question (_Compile for nesting?_), select 1.
 
-That finished the configuration, and next WRF can be compiled using `./compile em_real >& compile.log`. Once finished, check if the `compile.log` file ends with something like _Executables successfully built_. If this is not the case, search the `compile.log` file for errors, most likely you will find options to fix them in the list below. 
+That finished the configuration, and next WRF can be compiled using `./compile em_real >& compile.log`. Once finished (this might take 5-10 minutes), check if the `compile.log` file ends with something like _Executables successfully built_. If this is not the case, search the `compile.log` file for errors, most likely you will find options to fix them in the list below. 
 
 ### Known problems....
 1. For errors like `expected identifier or ’(’ before ’int’`, modify the `configure.wrf` file, adding `-DMPI2_SUPPORT` to the `DM_CC` line and compile the code again with `./compile em_real`.
